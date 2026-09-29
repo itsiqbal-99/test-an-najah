@@ -15,10 +15,10 @@ const sections = [
 ];
 
 const names = {
-  title: 'Judul', intro: 'Pengantar', body: 'Paragraf utama', girls: 'Khusus putri', subjects: 'Diniyah dan umum', sunnah: "Al-Qur'an dan Sunnah", levels: 'Jenjang SMP & SMA',
+  title: 'Judul', intro: 'Pengantar', body: 'Paragraf utama', girls: 'Khusus putri', subjects: 'Diniyah dan umum', sunnah: "Al-Qur'an dan Sunnah", levels: 'Jenjang SMP',
   principle1: 'Prinsip — Al-Qur\'an dan Sunnah', principle2: 'Prinsip — Menjaga aurat dan adab', principle3: 'Prinsip — Lingkungan putri',
   statement: 'Visi resmi', mission1: 'Misi 01', mission2: 'Misi 02', mission3: 'Misi 03', mission4: 'Misi 04', mission5: 'Misi 05',
-  smp: 'Jenjang SMP', sma: 'Jenjang SMA', diniyah: 'Diniyah & Al-Qur\'an', general: 'Pelajaran Umum', self: 'Pengembangan Diri',
+  smp: 'Jenjang SMP', diniyah: 'Diniyah & Al-Qur\'an', general: 'Pelajaran Umum', self: 'Pengembangan Diri',
   dorm: 'Asrama putri', class: 'Kelas & laboratorium', library: 'Perpustakaan', worship: 'Ibadah & olahraga',
   dawn: 'Fajar', morning: 'Pagi', afternoon: 'Sore', night: 'Malam', detail: 'Cerita lengkap', summary: 'Ringkasan', caption: 'Keterangan pada foto'
 };
