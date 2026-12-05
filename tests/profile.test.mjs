@@ -74,6 +74,7 @@ test('company-profile sections exist', () => {
 test('hero opens the registration dialog with the 2027 poster and form link', () => {
   const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
   const hero = html.match(/<section class="hero"[^>]*>[\s\S]*?<\/section>/)[0];
+  const admissions = html.match(/<section class="admissions-section"[^>]*>[\s\S]*?<\/section>/)[0];
   const dialog = html.match(/<dialog[^>]*id="registrationDialog"[\s\S]*?<\/dialog>/)[0];
   assert.doesNotMatch(header, /registrationTrigger|registrationDialog/);
   assert.match(hero, /<button[^>]*id="registrationTrigger"[^>]*aria-controls="registrationDialog"[^>]*>\s*Pendaftaran Santriwati/);
@@ -81,11 +82,17 @@ test('hero opens the registration dialog with the 2027 poster and form link', ()
   assert.match(dialog, /class="registration-poster"[\s\S]*class="registration-copy"/);
   assert.match(dialog, /80% Tahfizhul Qur’an[\s\S]*20% Diniyah &amp; Umum/);
   assert.match(dialog, /datetime="2026-11-15"/);
-  assert.match(dialog, /href="https:\/\/bit\.ly\/annajahbatam2027"/);
+  assert.match(dialog, /<footer class="registration-footer">\s*<a[^>]*href="https:\/\/bit\.ly\/annajahbatam2027">Daftar Online<\/a>/);
+  assert.match(dialog, /aria-label="Perbesar poster"[\s\S]*class="registration-expand-icon"/);
   assert.match(dialog, /<form method="dialog">/);
+  assert.ok(html.indexOf(admissions) > html.indexOf(hero));
+  assert.ok(html.indexOf(admissions) < html.indexOf('<section class="identity-strip"'));
+  assert.match(admissions, /SMP dan SMA khusus putri/);
+  assert.match(admissions, /href="https:\/\/bit\.ly\/annajahbatam2027">Daftar Online/);
+  assert.match(admissions, /aria-controls="registrationPosterPopup">\s*Lihat Poster/);
 
   let openRegistration;
-  let openPoster;
+  const posterTriggers = [];
   let toggleZoom;
   let opened = false;
   let posterOpened = false;
@@ -97,7 +104,6 @@ test('hero opens the registration dialog with the 2027 poster and form link', ()
       openRegistration = callback;
     } },
     registrationDialog: { showModal: () => { opened = true; } },
-    registrationPosterTrigger: { addEventListener: (_, callback) => { openPoster = callback; } },
     registrationPosterPopup: { showModal: () => { posterOpened = true; } },
     registrationPosterZoom: {
       addEventListener: (_, callback) => { toggleZoom = callback; },
@@ -105,15 +111,27 @@ test('hero opens the registration dialog with the 2027 poster and form link', ()
       getAttribute: () => zoomPressed
     }
   };
-  vm.runInNewContext(script, { document: { getElementById: (id) => elements[id] } });
+  vm.runInNewContext(script, {
+    document: {
+      getElementById: (id) => elements[id],
+      querySelectorAll: (selector) => {
+        assert.equal(selector, 'button[aria-controls="registrationPosterPopup"]');
+        return [admissions, dialog].map(() => ({
+          addEventListener: (_, callback) => { posterTriggers.push(callback); }
+        }));
+      }
+    }
+  });
   openRegistration();
   assert.equal(opened, true);
-  openPoster();
+  posterTriggers[0]();
   assert.equal(posterOpened, true);
   assert.equal(zoomPressed, 'false');
   toggleZoom();
   assert.equal(zoomPressed, 'true');
-  openPoster();
+  posterOpened = false;
+  posterTriggers[1]();
+  assert.equal(posterOpened, true);
   assert.equal(zoomPressed, 'false');
 });
 
