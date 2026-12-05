@@ -425,6 +425,93 @@
         display: flex;
         gap: 8px;
       }
+      .admissions-section {
+        background: var(--page);
+        padding-block: clamp(24px, 4vw, 48px);
+      }
+      .admissions-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 22px clamp(28px, 4vw, 56px);
+        padding: clamp(22px, 4vw, 44px);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--surface);
+      }
+      .admissions-copy h2 {
+        margin-top: 8px;
+        font-size: clamp(1.7rem, 3.3vw, 2.75rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+      .admissions-copy p {
+        max-width: 54ch;
+        margin-top: 10px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+      .admissions-date {
+        color: var(--gold);
+        font-size: 0.875rem;
+        font-weight: 750;
+      }
+      .admissions-enrollment {
+        display: grid;
+        gap: 14px;
+        border-inline-start: 1px solid var(--line);
+        padding-inline-start: clamp(24px, 4vw, 44px);
+      }
+      .admissions-offer {
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+      .admissions-offer strong {
+        display: block;
+        color: var(--ink);
+        font-size: 1.15rem;
+      }
+      .admissions-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .admissions-actions .button {
+        min-height: 46px;
+        padding: 10px 15px;
+        font-size: 0.875rem;
+        box-shadow: none;
+      }
+      .poster-button {
+        border-color: var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .poster-button:hover {
+        border-color: var(--gold);
+        background: var(--surface-soft);
+      }
+      .poster-button svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+      @media (max-width: 760px) {
+        .admissions-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .admissions-enrollment {
+          border-inline-start: 0;
+          border-block-start: 1px solid var(--line);
+          padding: 16px 0 0;
+        }
+        .admissions-actions .button {
+          flex: 1 1 auto;
+        }
+        .admissions-copy h2 {
+          max-width: 20ch;
+        }
+      }
       .registration-dialog {
         position: fixed;
         inset: 0;
@@ -435,9 +522,24 @@
         overscroll-behavior: contain;
         border: 1px solid var(--line);
         border-radius: 22px;
+        padding: 0;
         background: var(--surface);
         color: var(--ink);
         box-shadow: 0 24px 72px rgb(3 13 33 / 30%);
+      }
+      .registration-main[open] {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        overflow: hidden;
+      }
+      .registration-main > form {
+        display: contents;
+      }
+      .registration-body {
+        min-height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        scroll-padding-top: 56px;
       }
       .registration-dialog::backdrop {
         background: rgb(3 13 33 / 72%);
@@ -471,22 +573,47 @@
       .registration-poster img {
         display: block;
         width: 100%;
-        max-height: min(560px, calc(100dvh - 82px));
-        object-fit: contain;
+        height: auto;
+        border-radius: 10px;
       }
       .registration-poster-trigger {
-        display: grid;
-        justify-items: center;
-        gap: 10px;
-        width: 100%;
-        color: var(--ink);
-        font-size: 0.875rem;
-        font-weight: 700;
+        position: relative;
+        display: block;
+        width: min(100%, 350px);
+        padding: 0;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
         cursor: zoom-in;
       }
-      .registration-poster-trigger span {
-        text-decoration: underline;
-        text-underline-offset: 3px;
+      .registration-expand-icon {
+        position: absolute;
+        inset: auto 10px 10px auto;
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border: 1px solid rgb(7 26 61 / 16%);
+        border-radius: 10px;
+        background: #fff;
+        color: #071a3d;
+        box-shadow: 0 2px 8px rgb(3 13 33 / 18%);
+      }
+      .registration-poster-trigger:hover .registration-expand-icon {
+        background: #edf2fa;
+      }
+      .contact-list .contact-numbers {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 7px;
+      }
+      .contact-numbers a {
+        white-space: nowrap;
+      }
+      .contact-list .contact-numbers > span {
+        display: inline;
+        margin: 0;
       }
       .registration-poster-popup {
         width: min(720px, calc(100% - 24px));
@@ -546,17 +673,16 @@
         background: var(--surface-soft);
         padding: 10px 14px;
       }
-      .registration-link {
-        justify-self: start;
-        border-radius: 999px;
-        padding: 11px 18px;
-        background: #dfba68;
-        color: #071a3d;
-        font-weight: 750;
-        transition: background-color 180ms ease;
+      .registration-footer {
+        border-top: 1px solid var(--line);
+        padding: 12px clamp(16px, 3vw, 28px);
+        background: var(--surface);
       }
-      .registration-link:hover {
-        background: #f0cf83;
+      .registration-footer .button {
+        width: 100%;
+        min-height: 48px;
+        box-shadow: none;
+        border-radius: 12px;
       }
       .registration-contacts a {
         text-decoration: underline;
@@ -573,9 +699,6 @@
         }
         .registration-poster {
           padding: 56px 16px 16px;
-        }
-        .registration-poster img {
-          max-height: none;
         }
       }
       @media (prefers-reduced-motion: no-preference) {
@@ -1666,6 +1789,31 @@
                 <button type="button" data-video-open onclick="void 0">
                   <span class="play-mark" aria-hidden="true">▶</span>
                   Tonton video profil
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admissions-section" aria-labelledby="admissions-title">
+          <div class="shell admissions-layout">
+            <div class="admissions-copy">
+              <div class="admissions-date">Dibuka sejak <time datetime="2026-11-15">15 November 2026</time></div>
+              <h2 id="admissions-title">Penerimaan Santriwati 2027–2028</h2>
+              <p><strong>SMP dan SMA khusus putri.</strong> Program belajar untuk kedua jenjang
+                mencakup 80% Tahfizhul Qur’an dan 20% Diniyah &amp; Umum.</p>
+            </div>
+            <div class="admissions-enrollment">
+              <p class="admissions-offer"><strong>Diskon 50% uang gedung</strong>Untuk kuota 20 santri.</p>
+              <div class="admissions-actions">
+                <a class="button button-gold" href="https://bit.ly/annajahbatam2027">Daftar Online</a>
+                <button class="button poster-button" type="button"
+                  aria-haspopup="dialog" aria-controls="registrationPosterPopup">
+                  Lihat Poster
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 4h6v6m0-6-5 5M10 20H4v-6m0 6 5-5" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -2903,8 +3051,8 @@
                 mengatur waktu untuk berkunjung ke pondok.
               </p>
               <div class="contact-actions">
-                <a class="button button-gold" href="tel:+6281375007252"
-                  >Telepon Pengelola <span aria-hidden="true">↗</span></a
+                <a class="button button-gold" href="#kontak-whatsapp"
+                  >WhatsApp Pengelola <span aria-hidden="true">↓</span></a
                 >
                 <a class="contact-email-link" href="mailto:annajahbtm@gmail.com"
                   >Kirim email <span aria-hidden="true">↗</span></a
@@ -2930,9 +3078,13 @@
                     >annajahbtm@gmail.com</a
                   >
                 </div>
-                <div>
-                  <span>Telepon</span>
-                  <a href="tel:+6281375007252">0813 7500 7252</a>
+                <div id="kontak-whatsapp">
+                  <span>WhatsApp</span>
+                  <p class="contact-numbers">
+                    <a href="https://wa.me/6282176491945">0812-7649-1945</a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="https://wa.me/6285836870321">0858-3687-0321</a>
+                  </p>
                 </div>
               </address>
               <div class="contact-map">
@@ -3001,42 +3153,52 @@
       </footer>
     </div>
 
-    <dialog class="registration-dialog" id="registrationDialog" closedby="any"
+    <dialog class="registration-dialog registration-main" id="registrationDialog" closedby="any"
       aria-labelledby="registrationTitle">
       <form method="dialog">
         <button class="registration-close" type="submit" aria-label="Tutup informasi pendaftaran"
           autofocus>&times;</button>
       </form>
-      <div class="registration-layout">
-        <div class="registration-poster">
-          <button class="registration-poster-trigger" id="registrationPosterTrigger"
-            type="button" aria-haspopup="dialog" aria-controls="registrationPosterPopup">
-            <img src="assets/PENDAFTARAN-2027.webp"
-              alt="Poster penerimaan santri baru Pondok Pesantren An Najah Batam tahun ajaran 2027–2028"
-              loading="lazy" decoding="async" />
-            <span>Perbesar poster</span>
-          </button>
-        </div>
-        <div class="registration-copy">
-          <p class="registration-period">Tahun Ajaran 2027–2028</p>
-          <h2 id="registrationTitle">Penerimaan Santri Baru</h2>
-          <p>Di Pondok Pesantren An Najah Batam, santriwati jenjang SMP dan SMA
-            dibimbing untuk menghafal dan mencintai Al-Qur’an, mendalami ilmu agama dan umum,
-            serta membangun akhlak mulia dan kemandirian di lingkungan pesantren
-            bermanhaj salaf.</p>
-          <p>Program belajar terdiri dari <strong>80% Tahfizhul Qur’an</strong>
-            dan <strong>20% Diniyah &amp; Umum</strong>. Pendaftaran dibuka sejak
-            <strong><time datetime="2026-11-15">15 November 2026</time></strong>.</p>
-          <p class="registration-offer"><strong>Diskon 50% uang gedung</strong><br />
-            Tersedia untuk kuota 20 santri.</p>
-          <a class="registration-link" href="https://bit.ly/annajahbatam2027">Daftar Online</a>
-          <p class="registration-contacts">Informasi pendaftaran<br />
-            <a href="https://wa.me/6282176491945">0812-7649-1945</a>
-            <span aria-hidden="true"> · </span>
-            <a href="https://wa.me/6285836870321">0858-3687-0321</a>
-          </p>
+      <div class="registration-body">
+        <div class="registration-layout">
+          <div class="registration-poster">
+            <button class="registration-poster-trigger"
+              type="button" aria-label="Perbesar poster" title="Perbesar poster"
+              aria-haspopup="dialog" aria-controls="registrationPosterPopup">
+              <img src="assets/PENDAFTARAN-2027.webp"
+                alt="Poster penerimaan santri baru Pondok Pesantren An Najah Batam tahun ajaran 2027–2028"
+                loading="lazy" decoding="async" />
+              <span class="registration-expand-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 4h6v6m0-6-5 5M10 20H4v-6m0 6 5-5" />
+                </svg>
+              </span>
+            </button>
+          </div>
+          <div class="registration-copy">
+            <p class="registration-period">Tahun Ajaran 2027–2028</p>
+            <h2 id="registrationTitle">Penerimaan Santri Baru</h2>
+            <p>Di Pondok Pesantren An Najah Batam, santriwati jenjang SMP dan SMA
+              dibimbing untuk menghafal dan mencintai Al-Qur’an, mendalami ilmu agama dan umum,
+              serta membangun akhlak mulia dan kemandirian di lingkungan pesantren
+              bermanhaj salaf.</p>
+            <p>Program belajar terdiri dari <strong>80% Tahfizhul Qur’an</strong>
+              dan <strong>20% Diniyah &amp; Umum</strong>. Pendaftaran dibuka sejak
+              <strong><time datetime="2026-11-15">15 November 2026</time></strong>.</p>
+            <p class="registration-offer"><strong>Diskon 50% uang gedung</strong><br />
+              Tersedia untuk kuota 20 santri.</p>
+            <p class="registration-contacts">Informasi pendaftaran<br />
+              <a href="https://wa.me/6282176491945">0812-7649-1945</a>
+              <span aria-hidden="true"> · </span>
+              <a href="https://wa.me/6285836870321">0858-3687-0321</a>
+            </p>
+          </div>
         </div>
       </div>
+      <footer class="registration-footer">
+        <a class="button button-gold" href="https://bit.ly/annajahbatam2027">Daftar Online</a>
+      </footer>
     </dialog>
     <dialog class="registration-dialog registration-poster-popup" id="registrationPosterPopup"
       closedby="any" aria-labelledby="registrationPosterTitle">
@@ -3061,9 +3223,11 @@
       });
       const posterPopup = document.getElementById("registrationPosterPopup");
       const posterZoom = document.getElementById("registrationPosterZoom");
-      document.getElementById("registrationPosterTrigger").addEventListener("click", () => {
-        posterZoom.setAttribute("aria-pressed", "false");
-        posterPopup.showModal();
+      document.querySelectorAll('button[aria-controls="registrationPosterPopup"]').forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          posterZoom.setAttribute("aria-pressed", "false");
+          posterPopup.showModal();
+        });
       });
       posterZoom.addEventListener("click", () => {
         const zoomed = posterZoom.getAttribute("aria-pressed") === "true";
