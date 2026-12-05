@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#f5f8fc" />
     <meta
       name="description"
-      content="Kenali program pendidikan dan informasi pendaftaran Ma'had An-Najah Putri Batam untuk jenjang SMP khusus putri, berlandaskan Al-Qur'an dan Sunnah."
+      content="Kenali program pendidikan dan informasi pendaftaran Ma'had An-Najah Putri Batam untuk jenjang SMP dan SMA khusus putri, berlandaskan Al-Qur'an dan Sunnah."
     />
     <meta
       name="keywords"
@@ -18,10 +18,10 @@
     <meta property="og:title" content="Ma'had An-Najah Putri Batam" />
     <meta
       property="og:description"
-      content="Teguh di atas Sunnah. Mulia dalam adab. Pendidikan Islam khusus santriwati."
+      content="Teguh di atas Sunnah. Mulia dalam adab. Pendidikan Islam jenjang SMP dan SMA khusus putri."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/hero-social.jpg" />
+    <meta property="og:image" content="assets/hero-social-v2.jpg" />
     <link rel="icon" href="assets/logo-annajah.webp" type="image/webp" />
     <title>Ma'had An-Najah Putri Batam | Pendidikan Berlandaskan Sunnah</title>
     <script>
@@ -420,6 +420,172 @@
       }
       .mobile-menu[hidden] {
         display: none !important;
+      }
+      .education-level-labels {
+        display: flex;
+        gap: 8px;
+      }
+      .registration-dialog {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(880px, calc(100% - 32px));
+        max-height: calc(100dvh - 32px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 24px 72px rgb(3 13 33 / 30%);
+      }
+      .registration-dialog::backdrop {
+        background: rgb(3 13 33 / 72%);
+      }
+      .registration-close {
+        position: absolute;
+        z-index: 1;
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--surface-soft);
+        color: var(--ink);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+      .registration-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-areas: "poster copy";
+      }
+      .registration-poster {
+        grid-area: poster;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--surface-soft);
+      }
+      .registration-poster img {
+        display: block;
+        width: 100%;
+        max-height: min(560px, calc(100dvh - 82px));
+        object-fit: contain;
+      }
+      .registration-poster-trigger {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        width: 100%;
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 700;
+        cursor: zoom-in;
+      }
+      .registration-poster-trigger span {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .registration-poster-popup {
+        width: min(720px, calc(100% - 24px));
+        overflow: hidden;
+      }
+      .registration-poster-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 64px;
+        padding: 12px 60px 12px 16px;
+      }
+      .registration-poster-toolbar button {
+        margin-inline-start: auto;
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-soft);
+      }
+      .registration-poster-viewport {
+        max-height: calc(100dvh - 104px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        background: var(--surface-soft);
+      }
+      .registration-poster-viewport img {
+        display: block;
+        width: 100%;
+      }
+      .registration-poster-popup:has([aria-pressed="true"]) img {
+        width: 175%;
+        max-width: none;
+      }
+      .registration-copy {
+        grid-area: copy;
+        display: grid;
+        align-content: center;
+        gap: 16px;
+        padding: 56px 32px 32px;
+      }
+      .registration-copy h2 {
+        font-size: clamp(1.65rem, 3vw, 2.4rem);
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+      }
+      .registration-copy p {
+        font-size: 0.94rem;
+        line-height: 1.6;
+      }
+      .registration-period {
+        color: var(--gold);
+        font-weight: 750;
+      }
+      .registration-offer {
+        border-inline-start: 3px solid #dfba68;
+        border-radius: 0 8px 8px 0;
+        background: var(--surface-soft);
+        padding: 10px 14px;
+      }
+      .registration-link {
+        justify-self: start;
+        border-radius: 999px;
+        padding: 11px 18px;
+        background: #dfba68;
+        color: #071a3d;
+        font-weight: 750;
+        transition: background-color 180ms ease;
+      }
+      .registration-link:hover {
+        background: #f0cf83;
+      }
+      .registration-contacts a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+      @media (max-width: 640px) {
+        .registration-layout {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "poster" "copy";
+        }
+        .registration-copy {
+          padding: 24px 20px;
+        }
+        .registration-poster {
+          padding: 56px 16px 16px;
+        }
+        .registration-poster img {
+          max-height: none;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .registration-dialog[open] {
+          animation: registration-enter 180ms ease-out both;
+        }
+        @keyframes registration-enter {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
       }
       @media (max-width: 1180px) {
         .desktop-nav {
@@ -1476,22 +1642,27 @@
               <h1>Teguh di atas Sunnah.<br /><span>Mulia dalam adab.</span></h1>
               <p class="hero-lede" data-editor-text="hero.intro">
                 Ma'had An-Najah Putri Batam menyelenggarakan pendidikan jenjang
-                SMP khusus putri. Di pondok, santriwati belajar Al-Qur'an, ilmu
+                SMP dan SMA khusus putri. Di pondok, santriwati belajar Al-Qur'an, ilmu
                 agama, dan pelajaran sekolah dengan bimbingan dalam ibadah serta
                 adab sehari-hari.
               </p>
               <div class="hero-actions">
-                <a class="button button-gold" href="#kontak"
-                  >Tanya Program &amp; Pendaftaran
-                  <span aria-hidden="true">↗</span></a
+                <button
+                  class="button button-gold"
+                  id="registrationTrigger"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="registrationDialog"
                 >
+                  Pendaftaran Santriwati <span aria-hidden="true">→</span>
+                </button>
                 <a class="button button-glass" href="#program-pondok"
                   >Lihat Program <span aria-hidden="true">↓</span></a
                 >
               </div>
               <div class="hero-assurance" aria-label="Informasi utama Ma'had">
                 <span>Khusus putri</span>
-                <span>Jenjang SMP</span>
+                <span>Jenjang SMP dan SMA</span>
                 <button type="button" data-video-open onclick="void 0">
                   <span class="play-mark" aria-hidden="true">▶</span>
                   Tonton video profil
@@ -1561,9 +1732,10 @@
                       d="M6 26h20M9 26V11h14v15M12 11V6h8v5M13 16h2m4 0h2m-8 4h2m4 0h2"
                     /></svg
                 ></span>
-                <h3>Jenjang SMP</h3>
+                <h3>Jenjang SMP dan SMA</h3>
                 <p data-editor-text="strength.levels">
-                  Program pendidikan menengah pertama khusus untuk santriwati.
+                  Pendidikan menengah pertama dan atas khusus untuk santriwati,
+                  dengan program yang sama di kedua jenjang.
                 </p>
               </article>
             </div>
@@ -1774,22 +1946,24 @@
         <section class="program-section section !py-16 lg:!py-20" id="program">
           <div class="shell">
             <div class="section-heading reveal !mb-8 lg:!mb-10">
-              <p class="eyebrow">Pendidikan Jenjang SMP</p>
+              <p class="eyebrow">Pendidikan Jenjang SMP dan SMA</p>
               <h2 data-editor-text="education.title">
                 Pelajaran agama dan sekolah dalam satu keseharian.
               </h2>
               <p data-editor-text="education.intro">
-                Pembelajaran terbagi dalam tiga bagian. Pilih salah satu untuk
-                melihat materi yang dipelajari santriwati.
+                Santriwati SMP dan SMA mengikuti program yang sama. Pilih salah
+                satu dari tiga bagian di bawah untuk melihat materi pembelajaran.
               </p>
             </div>
             <div class="education-level-band reveal">
-              <span class="education-level-label">SMP</span>
+              <div class="education-level-labels">
+                <span class="education-level-label">SMP</span>
+                <span class="education-level-label">SMA</span>
+              </div>
               <div class="education-level-copy">
-                <strong>Pendidikan Menengah Pertama</strong>
+                <strong>Pendidikan Menengah Pertama dan Atas</strong>
                 <p data-editor-text="education.smp">
-                  Pendidikan tingkat menengah pertama dengan pendampingan yang
-                  sesuai usia santriwati.
+                  Kedua jenjang mendapat pendampingan sesuai usia santriwati.
                 </p>
               </div>
               <span class="education-level-note"
@@ -2496,7 +2670,8 @@
                 </summary>
                 <div class="faq-answer">
                   <p data-editor-text="faq.a2">
-                    Ma'had menyelenggarakan pendidikan jenjang SMP khusus putri.
+                    Ma'had menyelenggarakan pendidikan jenjang SMP dan SMA
+                    khusus putri dengan program yang sama.
                   </p>
                 </div>
               </details>
@@ -2531,8 +2706,8 @@
                 </summary>
                 <div class="faq-answer">
                   <p data-editor-text="faq.a4">
-                    Ya. Pelajaran umum jenjang SMP diajarkan bersama pelajaran
-                    diniyah dan Al-Qur'an.
+                    Ya. Di jenjang SMP dan SMA, santriwati belajar pelajaran
+                    umum bersama diniyah dan Al-Qur'an.
                   </p>
                 </div>
               </details>
@@ -2825,6 +3000,76 @@
         </div>
       </footer>
     </div>
+
+    <dialog class="registration-dialog" id="registrationDialog" closedby="any"
+      aria-labelledby="registrationTitle">
+      <form method="dialog">
+        <button class="registration-close" type="submit" aria-label="Tutup informasi pendaftaran"
+          autofocus>&times;</button>
+      </form>
+      <div class="registration-layout">
+        <div class="registration-poster">
+          <button class="registration-poster-trigger" id="registrationPosterTrigger"
+            type="button" aria-haspopup="dialog" aria-controls="registrationPosterPopup">
+            <img src="assets/PENDAFTARAN-2027.webp"
+              alt="Poster penerimaan santri baru Pondok Pesantren An Najah Batam tahun ajaran 2027–2028"
+              loading="lazy" decoding="async" />
+            <span>Perbesar poster</span>
+          </button>
+        </div>
+        <div class="registration-copy">
+          <p class="registration-period">Tahun Ajaran 2027–2028</p>
+          <h2 id="registrationTitle">Penerimaan Santri Baru</h2>
+          <p>Di Pondok Pesantren An Najah Batam, santriwati jenjang SMP dan SMA
+            dibimbing untuk menghafal dan mencintai Al-Qur’an, mendalami ilmu agama dan umum,
+            serta membangun akhlak mulia dan kemandirian di lingkungan pesantren
+            bermanhaj salaf.</p>
+          <p>Program belajar terdiri dari <strong>80% Tahfizhul Qur’an</strong>
+            dan <strong>20% Diniyah &amp; Umum</strong>. Pendaftaran dibuka sejak
+            <strong><time datetime="2026-11-15">15 November 2026</time></strong>.</p>
+          <p class="registration-offer"><strong>Diskon 50% uang gedung</strong><br />
+            Tersedia untuk kuota 20 santri.</p>
+          <a class="registration-link" href="https://bit.ly/annajahbatam2027">Daftar Online</a>
+          <p class="registration-contacts">Informasi pendaftaran<br />
+            <a href="https://wa.me/6282176491945">0812-7649-1945</a>
+            <span aria-hidden="true"> · </span>
+            <a href="https://wa.me/6285836870321">0858-3687-0321</a>
+          </p>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="registration-dialog registration-poster-popup" id="registrationPosterPopup"
+      closedby="any" aria-labelledby="registrationPosterTitle">
+      <form method="dialog">
+        <button class="registration-close" type="submit" aria-label="Tutup tampilan poster"
+          autofocus>&times;</button>
+      </form>
+      <div class="registration-poster-toolbar">
+        <strong id="registrationPosterTitle">Poster Pendaftaran</strong>
+        <button id="registrationPosterZoom" type="button" aria-pressed="false">Zoom</button>
+      </div>
+      <div class="registration-poster-viewport" tabindex="0" role="region"
+        aria-label="Gambar poster pendaftaran">
+        <img src="assets/PENDAFTARAN-2027.webp"
+          alt="Poster penerimaan santri baru Pondok Pesantren An Najah Batam tahun ajaran 2027–2028"
+          loading="lazy" decoding="async" />
+      </div>
+    </dialog>
+    <script>
+      document.getElementById("registrationTrigger").addEventListener("click", () => {
+        document.getElementById("registrationDialog").showModal();
+      });
+      const posterPopup = document.getElementById("registrationPosterPopup");
+      const posterZoom = document.getElementById("registrationPosterZoom");
+      document.getElementById("registrationPosterTrigger").addEventListener("click", () => {
+        posterZoom.setAttribute("aria-pressed", "false");
+        posterPopup.showModal();
+      });
+      posterZoom.addEventListener("click", () => {
+        const zoomed = posterZoom.getAttribute("aria-pressed") === "true";
+        posterZoom.setAttribute("aria-pressed", String(!zoomed));
+      });
+    </script>
 
     <dialog
       class="media-dialog"
