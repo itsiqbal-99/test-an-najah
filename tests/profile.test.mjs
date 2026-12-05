@@ -63,13 +63,58 @@ test('splash watchdog releases the screen within 4600 ms', () => {
   assert.equal(state.content.inert, false);
 });
 
-test('company-profile sections exist and registration is absent', () => {
+test('company-profile sections exist', () => {
   for (const id of ['tentang', 'program', 'fasilitas', 'galeri', 'karya-santriwati', 'kegiatan', 'kehidupan', 'faq', 'media-sosial', 'kontak']) {
     assert.ok(html.includes(`id="${id}"`), `Missing section: ${id}`);
   }
-  assert.doesNotMatch(html, /pendaftaran|penerimaan santriwati/i);
   assert.match(html, /Pelajaran Umum/);
   assert.ok((html.match(/<details /g) || []).length >= 5);
+});
+
+test('hero opens the registration dialog with the 2027 poster and form link', () => {
+  const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
+  const hero = html.match(/<section class="hero"[^>]*>[\s\S]*?<\/section>/)[0];
+  const dialog = html.match(/<dialog[^>]*id="registrationDialog"[\s\S]*?<\/dialog>/)[0];
+  assert.doesNotMatch(header, /registrationTrigger|registrationDialog/);
+  assert.match(hero, /<button[^>]*id="registrationTrigger"[^>]*aria-controls="registrationDialog"[^>]*>\s*Pendaftaran Santriwati/);
+  assert.match(dialog, /src="assets\/PENDAFTARAN-2027\.webp"/);
+  assert.match(dialog, /class="registration-poster"[\s\S]*class="registration-copy"/);
+  assert.match(dialog, /80% Tahfizhul Qur’an[\s\S]*20% Diniyah &amp; Umum/);
+  assert.match(dialog, /datetime="2026-11-15"/);
+  assert.match(dialog, /href="https:\/\/bit\.ly\/annajahbatam2027"/);
+  assert.match(dialog, /<form method="dialog">/);
+
+  let openRegistration;
+  let openPoster;
+  let toggleZoom;
+  let opened = false;
+  let posterOpened = false;
+  let zoomPressed;
+  const script = html.match(/<script>\s*(document\.getElementById\("registrationTrigger"\)[\s\S]*?)<\/script>/)[1];
+  const elements = {
+    registrationTrigger: { addEventListener: (event, callback) => {
+      assert.equal(event, 'click');
+      openRegistration = callback;
+    } },
+    registrationDialog: { showModal: () => { opened = true; } },
+    registrationPosterTrigger: { addEventListener: (_, callback) => { openPoster = callback; } },
+    registrationPosterPopup: { showModal: () => { posterOpened = true; } },
+    registrationPosterZoom: {
+      addEventListener: (_, callback) => { toggleZoom = callback; },
+      setAttribute: (_, value) => { zoomPressed = value; },
+      getAttribute: () => zoomPressed
+    }
+  };
+  vm.runInNewContext(script, { document: { getElementById: (id) => elements[id] } });
+  openRegistration();
+  assert.equal(opened, true);
+  openPoster();
+  assert.equal(posterOpened, true);
+  assert.equal(zoomPressed, 'false');
+  toggleZoom();
+  assert.equal(zoomPressed, 'true');
+  openPoster();
+  assert.equal(zoomPressed, 'false');
 });
 
 test('internal links resolve and local visual assets exist', () => {
