@@ -6,6 +6,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, 'dist');
 const origin = 'https://annajahbatam.id';
 let html = await readFile(join(root, 'an-najah-4.html'), 'utf8');
+html = html.replaceAll('https://annajahbatam.id', origin);
 // Cache-bust only the changed CSS and JS, while keeping the editor source readable.
 for (const file of ['assets/an-najah-v2.css', 'assets/an-najah-v2.js']) {
   const bytes = await readFile(join(root, file));
@@ -24,7 +25,9 @@ for (const asset of assets) {
 assets.add('assets/TABLER-LICENSE.txt');
 // The source uses local paths for its offline editor; public metadata uses canonical URLs.
 html = html.replace(/(<meta property="og:image" content=")(assets\/[^\"]+)/, `$1${origin}/$2`);
-html = html.replace('</head>', `  <link rel="canonical" href="${origin}/" />\n    <meta property="og:url" content="${origin}/" />\n    <meta name="twitter:card" content="summary_large_image" />\n  </head>`);
+const socialImage = html.match(/<meta property="og:image" content="([^"]+)"/);
+if (!socialImage) throw new Error('Missing Open Graph image metadata');
+html = html.replace('</head>', `    <link rel="canonical" href="${origin}/" />\n    <meta property="og:url" content="${origin}/" />\n    <meta name="twitter:card" content="summary_large_image" />\n    <meta name="twitter:image" content="${socialImage[1]}" />\n  </head>`);
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 for (const asset of assets) {

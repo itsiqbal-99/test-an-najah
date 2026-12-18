@@ -275,6 +275,41 @@ test('official location, caretaker, and social channels are present', () => {
   assert.doesNotMatch(html, /youtube\.com/);
 });
 
+test('SEO metadata, favicon formats, and organization structured data are valid', () => {
+  assert.match(html, /<title>Ma'had An-Najah Putri Batam \| Pendidikan SMP &amp; SMA<\/title>/);
+  assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large"/);
+  assert.equal((html.match(/<meta\s+name="description"/g) || []).length, 1);
+  assert.equal((html.match(/<meta property="og:image"/g) || []).length, 1);
+
+  const jsonLd = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+  assert.ok(jsonLd, 'JSON-LD graph exists');
+  const graph = JSON.parse(jsonLd[1])['@graph'];
+  const website = graph.find((entity) => entity['@type'] === 'WebSite');
+  const organization = graph.find((entity) => entity['@type'] === 'EducationalOrganization');
+  assert.equal(website.publisher['@id'], organization['@id']);
+  assert.equal(organization.name, "Ma'had An-Najah Putri Batam");
+  assert.equal(organization.logo.width, 384);
+  assert.equal(organization.logo.height, 384);
+  assert.equal(organization.address.postalCode, '29424');
+  assert.deepEqual(organization.telephone, ['+6282176491945', '+6285836870321']);
+  assert.equal(organization.sameAs.length, 3);
+
+  const png = readFileSync(fileURLToPath(new URL('assets/favicon-96.png', project)));
+  assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  assert.equal(png.readUInt32BE(16), 96);
+  assert.equal(png.readUInt32BE(20), 96);
+
+  const ico = readFileSync(fileURLToPath(new URL('assets/favicon.ico', project)));
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.equal(ico.readUInt16LE(4), 2);
+  assert.deepEqual([ico[6], ico[22]], [48, 96]);
+  for (const entry of [0, 1]) {
+    const offset = 6 + entry * 16;
+    const imageOffset = ico.readUInt32LE(offset + 12);
+    assert.deepEqual([...ico.subarray(imageOffset, imageOffset + 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  }
+});
+
 test('mobile splash has viewport fallbacks and visible frame motion', () => {
   assert.match(css, /min-height:\s*100vh;\s*min-height:\s*100svh/);
   assert.match(css, /height:\s*min\(80vh, 660px\);\s*height:\s*min\(80dvh, 660px\)/);

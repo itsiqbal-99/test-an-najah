@@ -10,9 +10,9 @@ Halaman utama yang diedit tetap `an-najah-4.html`. Versi HTML lama, `editor/`, d
 4. Unggah isi `dist/` ke Cloudflare Pages. Untuk Direct Upload, gunakan paket ZIP production atau folder dist. Untuk Git integration, gunakan repo source, build command `node build-site.mjs`, output directory `dist`, framework preset None.
 5. Tambahkan custom domain `annajahbatam.id` di Cloudflare Pages setelah domain terdaftar dan DNS aktif. Jangan unggah editor, tests, atau cinematic-logo ke public hosting.
 
-Build memakai Node.js saja, tanpa npm install atau framework. Domain canonical, sitemap dan Open Graph dipasang dengan asumsi domain yang diminta adalah domain final. Jika domain berubah, ubah `origin` di `build-site.mjs`.
+Build memakai Node.js saja, tanpa npm install atau framework. Domain canonical, sitemap, Open Graph URL, dan Twitter image memakai `origin` di `build-site.mjs`; URL domain di JSON-LD juga disesuaikan saat build. Jika domain berubah, ubah `origin` di sana.
 
-Gambar preview sosial awal adalah `assets/hero-social.jpg`; apabila hero diganti lewat editor, editor akan menyesuaikan `og:image` ke foto baru. Sebaiknya gunakan JPEG untuk preview sosial yang paling kompatibel. Cache aset satu hari; setelah mengganti aset dengan nama sama, lakukan purge cache jika perlu.
+Favicon PNG dan ICO dibuat dari logo resmi di `assets/logo-annajah.webp` dan ikut disalin saat build. Gambar preview sosial awal adalah `assets/hero-social-v2.jpg`; apabila hero diganti lewat editor, editor akan menyesuaikan `og:image` dan build menyamakan `twitter:image`. Sebaiknya gunakan JPEG untuk preview sosial yang paling kompatibel. Cache aset satu hari; setelah mengganti aset dengan nama sama, lakukan purge cache jika perlu.
 
 ## Catatan
 
